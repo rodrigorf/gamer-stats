@@ -1,0 +1,10 @@
+# The default gitleaks rules do not recognize PSN session tokens.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "psn-npsso"
+description = "PSN session token (NPSSO)"
+regex = '''(?i)npsso["']?\s*[:=]\s*["']?([a-z0-9]{64})\b'''
+secretGroup = 1
+keywords = ["npsso"]
