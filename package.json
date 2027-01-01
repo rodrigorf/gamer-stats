@@ -1,0 +1,29 @@
+{
+  "name": "gamer-stats",
+  "version": "1.0.0",
+  "description": "Browser extension and local page that show your PSN trophies",
+  "scripts": {
+    "trophies": "ts-node src/trophy-server.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigorf/gamer-stats.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/rodrigorf/gamer-stats/issues"
+  },
+  "homepage": "https://github.com/rodrigorf/gamer-stats#readme",
+  "dependencies": {
+    "express": "^4.18.1",
+    "psn-api": "^2.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^17.0.24",
+    "ts-node": "^10.7.0",
+    "tslib": "^2.3.1",
+    "typescript": "^4.6.3"
+  }
+}
