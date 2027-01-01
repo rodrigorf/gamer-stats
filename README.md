@@ -1,35 +1,35 @@
 # Gamer Stats
 
-Veja seus jogos e troféus da PSN no navegador, com progresso, busca e a lista do que ainda falta em cada jogo.
+See your PSN games and trophies in the browser, with progress, search and a list of what you still need in each game.
 
-Há duas formas de usar:
+There are two ways to use it:
 
-- **Extensão do navegador:** usa a sessão da PSN que já está aberta e carrega tudo sozinha.
-- **Página local:** funciona sem instalar a extensão, mas você cola um código da sua sessão.
+- **Browser extension:** uses the PSN session you already have open and loads everything by itself.
+- **Local page:** works without installing the extension, but you paste in a code from your session.
 
-| Lista de jogos | Troféus do jogo |
+| Game list | Game trophies |
 | --- | --- |
-| <img src="docs/lista.png" width="360" alt="Lista de jogos com progresso e troféus por tipo"> | <img src="docs/trofeus.png" width="360" alt="Troféus que faltam em um jogo"> |
+| <img src="docs/lista.png" width="360" alt="Game list with progress and trophies by type"> | <img src="docs/trofeus.png" width="360" alt="Trophies still missing in a game"> |
 
-<sub>Imagens com dados fictícios.</sub>
+<sub>Screenshots use made-up data. The interface is in Brazilian Portuguese.</sub>
 
-> **Testado apenas no Firefox.**
+> **Tested on Firefox only.**
 
-## Login e privacidade
+## Login and privacy
 
-**O Gamer Stats não pede seu e-mail nem sua senha.** O login é feito por você, no site oficial da PlayStation.
+**Gamer Stats never asks for your email or password.** You log in yourself, on the official PlayStation website.
 
-O projeto usa apenas o **NPSSO**, um código que a Sony gera para a sessão em que você já está logado:
+The project only uses the **NPSSO**, a code Sony generates for the session you are already logged in to:
 
-- Ele só é enviado ao servidor que roda no seu computador, e de lá para a Sony, para consultar seus troféus.
-- Ele fica só na memória. Não é salvo em disco nem aparece nos logs.
-- A extensão guarda no navegador apenas a última lista de jogos, para abrir mais rápido.
+- It is sent only to the server running on your computer, and from there to Sony, to look up your trophies.
+- It is kept in memory only. It is not saved to disk and does not appear in the logs.
+- The extension stores only your latest game list in the browser, so it opens faster.
 
-**Não compartilhe seu NPSSO.** Ele dá acesso à sua conta, como uma senha.
+**Do not share your NPSSO.** It gives access to your account, just like a password.
 
-## Instalação
+## Installation
 
-Você precisa do [Node.js](https://nodejs.org/) 20 ou mais recente e de uma conta PSN.
+You need [Node.js](https://nodejs.org/) 20 or later and a PSN account.
 
 ```bash
 git clone https://github.com/rodrigorf/gamer-stats.git
@@ -38,43 +38,43 @@ npm install
 npm run trophies
 ```
 
-Quando aparecer `Trophy page: http://127.0.0.1:3001/`, o servidor está pronto. Deixe o terminal aberto: tanto a extensão quanto a página dependem dele.
+When you see `Trophy page: http://127.0.0.1:3001/`, the server is ready. Keep the terminal open: both the extension and the local page depend on it.
 
-## Usar com a extensão (Firefox)
+## Using the extension (Firefox)
 
-1. Entre na sua conta em [playstation.com](https://www.playstation.com/).
-2. Abra `about:debugging#/runtime/this-firefox`.
-3. Clique em **Carregar extensão temporária…** e selecione o arquivo `extension/manifest.json`.
-4. Clique no ícone de extensões (quebra-cabeça) e abra o **Gamer Stats**.
+1. Log in to your account at [playstation.com](https://www.playstation.com/).
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on…** and select the file `extension/manifest.json`.
+4. Click the extensions icon (puzzle piece) and open **Gamer Stats**.
 
-Seus jogos carregam automaticamente. Clique em um deles para ver os troféus.
+Your games load automatically. Click one to see its trophies.
 
-A instalação é temporária: ao fechar o Firefox, repita os passos 2 e 3. Não use a opção "Instalar extensão de um arquivo", que só aceita extensões empacotadas.
+The installation is temporary: after closing Firefox, repeat steps 2 and 3. Do not use "Install Add-on From File", which only accepts packaged extensions.
 
-## Usar direto no navegador
+## Using the local page
 
-1. Entre na sua conta em [playstation.com](https://www.playstation.com/).
-2. No mesmo navegador, abra <https://ca.account.sony.com/api/v1/ssocookie>. A resposta tem este formato:
+1. Log in to your account at [playstation.com](https://www.playstation.com/).
+2. In the same browser, open <https://ca.account.sony.com/api/v1/ssocookie>. The response looks like this:
    ```json
-   {"npsso":"SEU_CODIGO","expires_in":5183999}
+   {"npsso":"YOUR_CODE","expires_in":5183999}
    ```
-3. Abra <http://127.0.0.1:3001/>, cole o código e clique em **Carregar jogos**.
+3. Open <http://127.0.0.1:3001/>, paste the code and click **Carregar jogos** (Load games).
 
-Ao recarregar a página, é preciso colar o código de novo, porque ele não é salvo.
+If you reload the page, you need to paste the code again, because it is not saved.
 
-<img src="docs/pagina-local.png" width="480" alt="Página local com o campo para colar o NPSSO">
+<img src="docs/pagina-local.png" width="480" alt="Local page with the field for pasting the NPSSO">
 
-## Problemas comuns
+## Troubleshooting
 
-| Mensagem | O que fazer |
+| Message | What to do |
 | --- | --- |
-| Servidor local desligado | Rode `npm run trophies` e clique em **Tentar de novo**. |
-| Entre na PSN para ver seus troféus | Entre na sua conta no mesmo navegador e clique em **Já entrei**. |
-| Falha ao consultar a PSN | A sessão pode ter expirado. Saia da conta PlayStation e entre de novo. Na página local, copie um novo NPSSO. |
+| Servidor local desligado (Local server is off) | Run `npm run trophies` and click **Tentar de novo** (Try again). |
+| Entre na PSN para ver seus troféus (Log in to PSN to see your trophies) | Log in to your account in the same browser and click **Já entrei** (I'm logged in). |
+| Falha ao consultar a PSN (Could not reach PSN) | Your session may have expired. Log out of your PlayStation account and log in again. On the local page, copy a new NPSSO. |
 
-## Estrutura
+## Project structure
 
-- `extension/`: a interface, usada pela extensão e pela página local.
-- `src/`: o servidor local, que consulta a PSN com a biblioteca [psn-api](https://github.com/achievements-app/psn-api).
+- `extension/`: the interface, used by both the extension and the local page.
+- `src/`: the local server, which queries PSN through the [psn-api](https://github.com/achievements-app/psn-api) library.
 
-Projeto não oficial, sem vínculo com a Sony ou a PlayStation.
+Unofficial project, not affiliated with Sony or PlayStation.
